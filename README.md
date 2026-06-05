@@ -11,3 +11,8 @@
 ### NSNumber
 
 Out of the box, `NSNumber` is supported by `UserDefaults`, but due to Swift language restrictions when it comes to adding initializers for a protocol to an existing non-final class, it’s not possible to add `UserDefaultable` conformance to `NSNumber`. I'd recommend using `Int`, `Float`, or `Double` instead.
+
+## To-Do's
+
+- [ ] Write a macro equivalent to `@Entry`
+    - `@UserDefaultsEntry(_ key: String, in userDefaults: UserDefaults? = nil)
