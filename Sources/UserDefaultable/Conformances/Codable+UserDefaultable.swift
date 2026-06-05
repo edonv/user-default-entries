@@ -14,8 +14,8 @@ extension UserDefaultable where Self: Codable {
         self = value
     }
     
-    public func store(in userDefaults: UserDefaults, forKey key: String) {
+    public func store(in userDefaults: UserDefaults, withKey key: String) {
         (try! JSONEncoder().encode(self))
-            .store(in: userDefaults, forKey: key)
+            .store(in: userDefaults, withKey: key)
     }
 }

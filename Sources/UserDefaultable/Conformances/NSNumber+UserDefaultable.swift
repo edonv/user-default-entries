@@ -13,7 +13,7 @@ import Foundation
 //        self.init(value: value)
 //    }
 //    
-//    public func store(in userDefaults: UserDefaults, forKey key: String) {
+//    public func store(in userDefaults: UserDefaults, withKey key: String) {
 //        userDefaults.set(self, forKey: key)
 //    }
 //    

@@ -13,7 +13,7 @@ extension Bool: UserDefaultable {
         self.init(exactly: nsNumber)
     }
     
-    public func store(in userDefaults: UserDefaults, forKey key: String) {
+    public func store(in userDefaults: UserDefaults, withKey key: String) {
         userDefaults.set(self, forKey: key)
     }
 }

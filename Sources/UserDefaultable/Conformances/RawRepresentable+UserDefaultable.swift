@@ -14,7 +14,7 @@ extension UserDefaultable where Self: RawRepresentable, RawValue: UserDefaultabl
         self = value
     }
     
-    public func store(in userDefaults: UserDefaults, forKey key: String) {
-        self.rawValue.store(in: userDefaults, forKey: key)
+    public func store(in userDefaults: UserDefaults, withKey key: String) {
+        self.rawValue.store(in: userDefaults, withKey: key)
     }
 }
