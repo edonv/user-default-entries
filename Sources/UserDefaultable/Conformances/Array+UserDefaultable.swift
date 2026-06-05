@@ -8,7 +8,7 @@
 import Foundation
 
 extension Array: UserDefaultable where Element: UserDefaultable {
-    public init?(forKey key: String, in userDefaults: UserDefaults) {
+    public init?(withKey key: String, in userDefaults: UserDefaults) {
         guard let value = userDefaults.array(forKey: key) as? Self else { return nil }
         self = value
     }

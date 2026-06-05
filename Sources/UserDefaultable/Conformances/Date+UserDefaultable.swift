@@ -8,7 +8,7 @@
 import Foundation
 
 extension Date: UserDefaultable {
-    public init?(forKey key: String, in userDefaults: UserDefaults) {
+    public init?(withKey key: String, in userDefaults: UserDefaults) {
         guard let value = userDefaults.object(forKey: key) as? Date else { return nil }
         self = value
     }

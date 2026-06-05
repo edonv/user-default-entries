@@ -11,6 +11,6 @@ import Foundation
 ///
 /// Do not add conformance of this protocol to any custom types unless the custom type conforms to `RawRepresentable` or `Codable`.
 public protocol UserDefaultable: Sendable, Hashable {
-    init?(forKey key: String, in userDefaults: UserDefaults)
+    init?(withKey key: String, in userDefaults: UserDefaults)
     func store(in userDefaults: UserDefaults, withKey key: String)
 }

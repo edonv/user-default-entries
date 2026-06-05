@@ -8,8 +8,8 @@
 import Foundation
 
 extension UserDefaultable where Self: Codable {
-    public init?(forKey key: String, in userDefaults: UserDefaults) {
-        guard let value = Data(forKey: key, in: userDefaults)
+    public init?(withKey key: String, in userDefaults: UserDefaults) {
+        guard let value = Data(withKey: key, in: userDefaults)
             .flatMap({ try? JSONDecoder().decode(Self.self, from: $0) }) else { return nil }
         self = value
     }

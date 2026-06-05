@@ -8,7 +8,7 @@
 import Foundation
 
 extension Dictionary: UserDefaultable where Key == String, Value: UserDefaultable {
-    public init?(forKey key: String, in userDefaults: UserDefaults) {
+    public init?(withKey key: String, in userDefaults: UserDefaults) {
         guard let value = userDefaults.dictionary(forKey: key) as? Self else { return nil }
         self = value
     }

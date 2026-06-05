@@ -8,8 +8,8 @@
 import Foundation
 
 extension UserDefaultable where Self: RawRepresentable, RawValue: UserDefaultable {
-    public init?(forKey key: String, in userDefaults: UserDefaults) {
-        guard let value = RawValue(forKey: key, in: userDefaults)
+    public init?(withKey key: String, in userDefaults: UserDefaults) {
+        guard let value = RawValue(withKey: key, in: userDefaults)
             .flatMap(Self.init(rawValue:)) else { return nil }
         self = value
     }
