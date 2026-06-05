@@ -8,11 +8,12 @@
 import Foundation
 
 extension Data: UserDefaultable {
-    public static func getValue(forKey key: String, in userDefaults: UserDefaults) -> Data? {
-        userDefaults.data(forKey: key)
+    public init?(forKey key: String, in userDefaults: UserDefaults) {
+        guard let value = userDefaults.data(forKey: key) else { return nil }
+        self = value
     }
     
-    public static func setValue(_ newValue: Data, forKey key: String, in userDefaults: UserDefaults) {
-        userDefaults.set(newValue, forKey: key)
+    public func store(in userDefaults: UserDefaults, forKey key: String) {
+        userDefaults.set(self, forKey: key)
     }
 }

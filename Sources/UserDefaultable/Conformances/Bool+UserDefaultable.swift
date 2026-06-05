@@ -8,12 +8,12 @@
 import Foundation
 
 extension Bool: UserDefaultable {
-    public static func getValue(forKey key: String, in userDefaults: UserDefaults) -> Bool? {
+    public init?(forKey key: String, in userDefaults: UserDefaults) {
         guard let nsNumber = userDefaults.object(forKey: key) as? NSNumber else { return nil }
-        return Bool(exactly: nsNumber)
+        self.init(exactly: nsNumber)
     }
     
-    public static func setValue(_ newValue: Bool, forKey key: String, in userDefaults: UserDefaults) {
-        userDefaults.set(newValue, forKey: key)
+    public func store(in userDefaults: UserDefaults, forKey key: String) {
+        userDefaults.set(self, forKey: key)
     }
 }

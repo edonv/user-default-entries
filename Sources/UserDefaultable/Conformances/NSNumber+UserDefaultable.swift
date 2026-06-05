@@ -7,12 +7,21 @@
 
 import Foundation
 
-extension NSNumber: UserDefaultable {
-    public static func getValue(forKey key: String, in userDefaults: UserDefaults) -> Self? {
-        userDefaults.object(forKey: key) as? Self
-    }
-    
-    public static func setValue(_ newValue: NSNumber, forKey key: String, in userDefaults: UserDefaults) {
-        userDefaults.set(newValue, forKey: key)
-    }
-}
+//extension NSNumber: UserDefaultable {
+//    public convenience init?(forKey key: String, in userDefaults: UserDefaults) {
+//        guard let value = userDefaults.object(forKey: key) as? NSNumber else { return nil }
+//        self.init(value: value)
+//    }
+//    
+//    public func store(in userDefaults: UserDefaults, forKey key: String) {
+//        userDefaults.set(self, forKey: key)
+//    }
+//    
+//    public static func getValue(forKey key: String, in userDefaults: UserDefaults) -> Self? {
+//        userDefaults.object(forKey: key) as? Self
+//    }
+//    
+//    public static func setValue(_ newValue: NSNumber, forKey key: String, in userDefaults: UserDefaults) {
+//        userDefaults.set(newValue, forKey: key)
+//    }
+//}

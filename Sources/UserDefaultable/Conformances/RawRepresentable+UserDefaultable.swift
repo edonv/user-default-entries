@@ -8,12 +8,13 @@
 import Foundation
 
 extension UserDefaultable where Self: RawRepresentable, RawValue: UserDefaultable {
-    public static func getValue(forKey key: String, in userDefaults: UserDefaults) -> Self? {
-        RawValue.getValue(forKey: key, in: userDefaults)
-            .flatMap(Self.init(rawValue:))
+    public init?(forKey key: String, in userDefaults: UserDefaults) {
+        guard let value = RawValue(forKey: key, in: userDefaults)
+            .flatMap(Self.init(rawValue:)) else { return nil }
+        self = value
     }
     
-    public static func setValue(_ newValue: Self, forKey key: String, in userDefaults: UserDefaults) {
-        RawValue.setValue(newValue.rawValue, forKey: key, in: userDefaults)
+    public func store(in userDefaults: UserDefaults, forKey key: String) {
+        self.rawValue.store(in: userDefaults, forKey: key)
     }
 }
