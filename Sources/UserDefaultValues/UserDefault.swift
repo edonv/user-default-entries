@@ -24,7 +24,11 @@ public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked S
     private let store: UserDefaults
     
     public var projectedValue: Binding<Value> {
-        self.$value
+        .init {
+            wrappedValue
+        } set: { newValue in
+            wrappedValue = newValue
+        }
     }
     
     // https://pretzlav.com/blog/2025/02/16/nsobject-observe/
