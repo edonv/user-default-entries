@@ -15,7 +15,7 @@ public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked S
     
     public var wrappedValue: Value {
         get { value }
-        set {
+        nonmutating set {
             store[keyPath: keyPath] = newValue
         }
     }
