@@ -17,6 +17,7 @@ public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked S
         get { value }
         nonmutating set {
             store[keyPath: keyPath] = newValue
+            value = newValue
         }
     }
     
@@ -31,9 +32,6 @@ public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked S
         }
     }
     
-    // https://pretzlav.com/blog/2025/02/16/nsobject-observe/
-    private var observer: NSKeyValueObservation!
-    
     public init(
         _ keyPath: ReferenceWritableKeyPath<UserDefaults, Value>,
         store: UserDefaults? = nil
@@ -41,14 +39,5 @@ public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked S
         self.keyPath = keyPath
         self.store = store ?? .standard
         self._value = .init(initialValue: (store ?? .standard)[keyPath: keyPath])
-        
-        // use KVO to update value
-        self.observer = self.store.observe(keyPath, options: [.initial, .new], changeHandler: observerCallback)
-    }
-    
-    @Sendable
-    private func observerCallback(defaults: UserDefaults, change: NSKeyValueObservedChange<Value>) {
-        guard change.kind == .setting else { return }
-        self.value = defaults[keyPath: keyPath]
     }
 }
