@@ -11,13 +11,13 @@ import UserDefaultable
 @propertyWrapper
 public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked Sendable {
     @State
-    private var value: Value
+    private var state: Value
     
     public var wrappedValue: Value {
-        get { value }
+        get { state }
         nonmutating set {
             store[keyPath: keyPath] = newValue
-            value = newValue
+            state = newValue
         }
     }
     
@@ -38,6 +38,6 @@ public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked S
     ) {
         self.keyPath = keyPath
         self.store = store ?? .standard
-        self._value = .init(initialValue: (store ?? .standard)[keyPath: keyPath])
+        self._state = .init(initialValue: (store ?? .standard)[keyPath: keyPath])
     }
 }
