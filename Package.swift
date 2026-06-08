@@ -35,6 +35,16 @@ let package = Package(
         .target(
             name: "UserDefaultable"
         ),
+        // Macro implementation
+        .macro(
+            name: "DefaultEntryMacro",
+            dependencies: [
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+            ]
+        ),
+        // Library that exposes a macro as part of its API.
+        .target(name: "DefaultEntry", dependencies: ["DefaultEntryMacro"]),
         .testTarget(
             name: "UserDefaultValuesTests",
             dependencies: ["UserDefaultValues"]
