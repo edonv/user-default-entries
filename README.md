@@ -1,4 +1,4 @@
-# UserDefaultValues
+# User Default Entries
 
 ## Usage
 
