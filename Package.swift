@@ -5,7 +5,7 @@ import PackageDescription
 import CompilerPluginSupport
 
 let package = Package(
-    name: "UserDefaultValues",
+    name: "user-default-entries",
     platforms: [
         .iOS(.v13),
         .macCatalyst(.v13),
