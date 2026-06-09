@@ -16,3 +16,4 @@ Out of the box, `NSNumber` is supported by `UserDefaults`, but due to Swift lang
 
 - [x] Write a macro equivalent to `@Entry`
     - `@UserDefaultsEntry(_ key: String, in userDefaults: UserDefaults? = nil)
+- [ ] Add conformance of `UserDefaultable` to `BinaryInteger` and `BinaryFloatingPoint` types.
