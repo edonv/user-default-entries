@@ -38,7 +38,8 @@ let package = Package(
             name: "UserDefault",
             dependencies: [
                 "UserDefaultable",
-            ]
+            ],
+            resources: [.copy("../PrivacyInfo.xcprivacy")]
         ),
         .target(
             name: "UserDefaultable"
