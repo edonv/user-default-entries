@@ -35,7 +35,7 @@ extension UserDefaults {
 }
 ```
 
-Manually:
+or, manually:
 
 ```swift
 extension UserDefaults {
