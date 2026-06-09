@@ -2,6 +2,7 @@
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
+import CompilerPluginSupport
 
 let package = Package(
     name: "UserDefaultValues",
@@ -17,8 +18,14 @@ let package = Package(
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "UserDefaultValues",
-            targets: ["UserDefaultValues"]
+            targets: [
+                "UserDefaultValues",
+                "DefaultEntry",
+            ]
         ),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "603.0.1"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -26,12 +33,22 @@ let package = Package(
         .target(
             name: "UserDefaultValues",
             dependencies: [
-                "UserDefaultable"
+                "UserDefaultable",
             ]
         ),
         .target(
             name: "UserDefaultable"
         ),
+        // Macro implementation
+        .macro(
+            name: "DefaultEntryMacro",
+            dependencies: [
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+                .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+            ]
+        ),
+        // Library that exposes a macro as part of its API.
+        .target(name: "DefaultEntry", dependencies: ["DefaultEntryMacro"]),
         .testTarget(
             name: "UserDefaultValuesTests",
             dependencies: ["UserDefaultValues"]
