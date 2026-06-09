@@ -23,6 +23,10 @@ let package = Package(
                 "DefaultEntry",
             ]
         ),
+        .library(
+            name: "DefaultEntry",
+            targets: ["DefaultEntry"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax.git", from: "603.0.1"),
