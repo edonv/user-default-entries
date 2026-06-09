@@ -20,6 +20,8 @@ To use the `@UserDefault` property wrapper, you need to have added a `get`/`set`
 Macro:
 
 ```swift
+import DefaultEntry
+
 extension UserDefaults {
     @DefaultEntry("defaultValue")
     var exampleWithDefault: String
@@ -64,6 +66,9 @@ extension UserDefaults {
 Then, in a `SwiftUI` view, you can do the following:
 
 ```swift
+import SwiftUI
+import UserDefault
+
 struct ExampleView: View {
     @UserDefault(\.exampleWithDefault)
     private var exampleWithDefault // implied to be a String
@@ -72,7 +77,11 @@ struct ExampleView: View {
     private var exampleWithoutDefault // implied to be an optional String
 
     var body: some View {
-        
+        VStack {
+            TextField("Example Field", text: $exampleWithDefault)
+
+            Text(exampleWithoutDefault ?? "Value is empty")
+        }        
     }
 }
 ```
