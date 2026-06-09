@@ -17,9 +17,9 @@ let package = Package(
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
-            name: "UserDefaultValues",
+            name: "UserDefault",
             targets: [
-                "UserDefaultValues",
+                "UserDefault",
                 "DefaultEntry",
             ]
         ),
@@ -35,7 +35,7 @@ let package = Package(
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "UserDefaultValues",
+            name: "UserDefault",
             dependencies: [
                 "UserDefaultable",
             ]
@@ -54,8 +54,8 @@ let package = Package(
         // Library that exposes a macro as part of its API.
         .target(name: "DefaultEntry", dependencies: ["DefaultEntryMacro"]),
         .testTarget(
-            name: "UserDefaultValuesTests",
-            dependencies: ["UserDefaultValues"]
+            name: "UserDefaultTests",
+            dependencies: ["UserDefault"]
         ),
     ]
 )
