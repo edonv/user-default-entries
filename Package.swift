@@ -34,7 +34,7 @@ let package = Package(
         .target(
             name: "UserDefaultValues",
             dependencies: [
-                "UserDefaultable"
+                "UserDefaultable",
             ]
         ),
         .target(
