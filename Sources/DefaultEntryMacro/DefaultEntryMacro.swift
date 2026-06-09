@@ -64,8 +64,6 @@ import SwiftSyntaxMacros
 /// }
 /// ```
 public struct DefaultEntryMacro: AccessorMacro {
-#warning("TODO: replace throwings with diagnostics??")
-    
     public static func expansion(
         of node: AttributeSyntax,
         providingAccessorsOf declaration: some DeclSyntaxProtocol,
