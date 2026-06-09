@@ -1,6 +1,6 @@
 //
 //  DefaultEntryMacroPlugin.swift
-//  UserDefaultValues
+//  user-default-entries
 //
 //  Created by Edon Valdman on 6/7/26.
 //
