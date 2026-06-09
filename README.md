@@ -2,6 +2,14 @@
 
 ## Usage
 
+```swift
+.package(url: "https://github.com/edonv/user-default-entries.git", from: "0.0.0")
+```
+
+```swift
+.product(name: "UserDefault", package: "user-default-entries")
+```
+
 ### Macro vs Manual
 
 To use the `@UserDefault` property wrapper, you need to have added a `get`/`set` property to `UserDefaults` via an extension. These can be defined manually or with the packaged `@DefaultEntry` macro.
