@@ -14,5 +14,5 @@ Out of the box, `NSNumber` is supported by `UserDefaults`, but due to Swift lang
 
 ## To-Do's
 
-- [ ] Write a macro equivalent to `@Entry`
+- [x] Write a macro equivalent to `@Entry`
     - `@UserDefaultsEntry(_ key: String, in userDefaults: UserDefaults? = nil)
