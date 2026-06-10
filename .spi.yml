@@ -1,5 +1,5 @@
 version: 1
 builder:
   configs:
-    - documentation_targets: [UserDefault, UserDefaultable, DefaultEntry]
+    - documentation_targets: [UserDefault, DefaultEntry]
       platform: ios
