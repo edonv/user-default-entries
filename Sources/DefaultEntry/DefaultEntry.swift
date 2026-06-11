@@ -32,29 +32,25 @@ import UserDefaultable
 /// }
 /// ```
 ///
-/// would result in the following output:
+/// would be equivalent to the following output:
 ///
 /// ```swift
 /// extension UserDefaults {
-///     @DefaultEntry("defaultValue")
 ///     var exampleWithDefault: String {
 ///         get { String(withKey: "key_exampleWithDefault", in: self) ?? "defaultValue" }
 ///         set { newValue.store(in: self, withKey: "key_exampleWithDefault") }
 ///     }
 ///
-///     @DefaultEntry<String>
 ///     var exampleWithoutDefault: String? {
 ///         get { String(withKey: "key_exampleWithoutDefault", in: self) }
 ///         set { newValue.store(in: self, withKey: "key_exampleWithoutDefault") }
 ///     }
 ///
-///     @DefaultEntry(123)
 ///     var exampleIntWithDefault: Int {
 ///         get { Int(withKey: "key_exampleIntWithDefault", in: self) ?? "defaultValue" }
 ///         set { newValue.store(in: self, withKey: "key_exampleValue") }
 ///     }
 ///
-///     @DefaultEntry<Int>(prefixedWith: "customPrefix_")
 ///     var exampleIntWithoutDefault: Int? {
 ///         get { Int(withKey: "customPrefix_exampleIntWithoutDefault", in: self) }
 ///         set { newValue.store(in: self, withKey: "customPrefix_exampleIntWithoutDefault") }

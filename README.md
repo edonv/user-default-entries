@@ -23,13 +23,13 @@ Macro:
 import DefaultEntry
 
 extension UserDefaults {
-    @DefaultEntry("defaultValue")
+    @DefaultEntry(default: "defaultValue")
     var exampleWithDefault: String
 
     @DefaultEntry<String>
     var exampleWithoutDefault: String?
 
-    @DefaultEntry(123)
+    @DefaultEntry(default: 123)
     var exampleIntWithDefault: Int
 
     @DefaultEntry<Int>(prefixedWith: "customPrefix_")
@@ -37,7 +37,7 @@ extension UserDefaults {
 }
 ```
 
-or, manually:
+would be equivalent to the following output:
 
 ```swift
 extension UserDefaults {
