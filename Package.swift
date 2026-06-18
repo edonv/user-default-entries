@@ -53,7 +53,12 @@ let package = Package(
             ]
         ),
         // Library that exposes a macro as part of its API.
-        .target(name: "DefaultEntry", dependencies: ["DefaultEntryMacro"]),
+        .target(
+            name: "DefaultEntry",
+            dependencies: [
+                "DefaultEntryMacro"
+            ]
+        ),
         .testTarget(
             name: "UserDefaultTests",
             dependencies: ["UserDefault"]
