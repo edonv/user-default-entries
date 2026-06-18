@@ -56,6 +56,7 @@ let package = Package(
         .target(
             name: "DefaultEntry",
             dependencies: [
+                "UserDefaultable",
                 "DefaultEntryMacro"
             ]
         ),
