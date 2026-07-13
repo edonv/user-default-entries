@@ -88,11 +88,46 @@ struct ExampleView: View {
 
 ### `UserDefaultable`
 
-The `@UserDefault` property wrapper relies on both the `@DefaultEntry` macro (or manual entry) and the `UserDefaultable` protocol. Any type used must conform to `UserDefaultable`. If it's a custom type, it must explicitly conform to `UserDefaultable` and one of `RawRepresentable` or `Codable`. See the following section for more details on those.
+The `@UserDefault` property wrapper relies on both the `@DefaultEntry` macro (or manual entry) and the `UserDefaultable` protocol. Any type used must conform to `UserDefaultable`. If it's a custom type, it must explicitly conform to `UserDefaultable`.
 
 ### RawRepresentable/Codable
 
-`UserDefaultable` supports types that conform to `RawRepresentable` (whose `RawValue` types conform to `UserDefaultable`) and `Codable`, but due to Swift language restrictions, you still have to explicitly add conformance of `UserDefaultable` to your own type. The protocol requirements will be automatically synthesized for you.
+`UserDefaultable` will more conveniently support types that conform to `RawRepresentable` (whose `RawValue` types conform to `UserDefaultable`) and `Codable`, but due to Swift language restrictions, conformance can't been added to the protocols. Next steps for this library will be to add macros to attach to any `RawRepresentable` or `Codable` type, and it will synthesize conformance. For now, conformance must be written explicitly, though it's extremely simple for `RawRepresentable` types:
+
+```swift
+enum Example1: String, UserDefaultable {
+    case a
+    case b
+    
+    // typealias BaseType = RawValue (implied by using `RawValue` explicitly as the types below)
+    
+    init?(storableValue: RawValue) {
+        self.init(rawValue: storableValue)
+    }
+    
+    var storableValue: RawValue { rawValue }
+}
+```
+
+For `Codable` types, you can define the above initializer and computed property to encode/decode to/from `Data` via `JSONEncoder`/`JSONDecoder`.
+
+```swift
+struct Example2: Codable, UserDefaultable {
+    let a: String
+    let b: Int
+    
+    // typealias BaseType = Data (implied by using `RawValue` explicitly as the types below)
+    
+    init?(storableValue: Data) {
+        guard let value = try? JSONDecoder().decode(Self.self, from: data) else { return nil }
+        self = value
+    }
+    
+    var storableValue: Data { 
+        try! JSONEncoder().encode(self)
+    }
+}
+```
 
 ## Notes
 
