@@ -7,23 +7,17 @@
 
 import Foundation
 
-// MARK: - Value: BaseUserDefaultable
-
 extension Dictionary: BaseUserDefaultable where Key == String, Value: BaseUserDefaultable {
+    public typealias BaseType = [String: Value.BaseType]
+    
     public init?(withKey key: String, in userDefaults: UserDefaults) {
-        guard let value = userDefaults.dictionary(forKey: key) as? Self else { return nil }
-        self = value
+        guard let value = userDefaults.dictionary(forKey: key) as? BaseType else { return nil }
+        self.init(storableValue: value)
     }
     
     public func store(in userDefaults: UserDefaults, withKey key: String) {
-        userDefaults.set(self, forKey: key)
+        userDefaults.set(storableValue, forKey: key)
     }
-}
-
-// MARK: - Value: UserDefaultable
-
-extension Dictionary: UserDefaultable where Key == String, Value: UserDefaultable {
-    public typealias BaseType = [Key: Value.BaseType]
     
     public init?(storableValue: BaseType) {
         let value = storableValue.compactMapValues(Value.init(storableValue:))
