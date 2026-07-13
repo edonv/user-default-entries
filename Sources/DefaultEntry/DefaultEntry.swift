@@ -62,7 +62,7 @@ import UserDefaultable
 ///   - prefix: An optional string to prepend onto the `UserDefaults` key. Defaults to `"key_"`.
 ///   - defaultValue: A value to fallback on if there isn't already a value in `UserDefaults`. Must be provided if the attached property type is optional. Otherwise, it must omitted.
 @attached(accessor)
-public macro DefaultEntry<T: UserDefaultable>(
+public macro DefaultEntry<T: BaseUserDefaultable>(
     prefixedWith prefix: String = "key_",
     default defaultValue: T? = nil
 ) = #externalMacro(module: "DefaultEntryMacro", type: "DefaultEntryMacro")
