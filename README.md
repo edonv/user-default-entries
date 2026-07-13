@@ -139,5 +139,8 @@ Out of the box, `NSNumber` is supported by `UserDefaults`, but due to Swift lang
 
 - [x] Write a macro equivalent to `@Entry`
     - `@UserDefaultsEntry(_ key: String, in userDefaults: UserDefaults? = nil)
+- [ ] Write macros for adding convenient conformance to `UserDefaultable` for `Codable`/`RawRepresentable`
+- [ ] Figure out some means to output access to either the key string of a `@DefaultEntry`, or to at least be able to remove the value from `UserDefaults`.
+    - Maybe replace macro's generated `get/set` with a small struct that includes the `get/set` and the key, and this is the property type added to `UserDefaults` and is accessable by `@UserDefault` property wrapper.
 - [ ] Add conformance of `UserDefaultable` to `BinaryInteger` and `BinaryFloatingPoint` types.
 - [ ] Add DocC content from README.
