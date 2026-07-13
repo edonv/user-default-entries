@@ -12,9 +12,7 @@ import Foundation
 /// Add conformance of this protocol to any custom types to add support for serialization in `UserDefaults`. If the custom type also conforms to `RawRepresentable` or `Codable`, conformance is already synthesized.
 ///
 /// Associated type `BaseType` **must not be itself**, but rather a type natively supported by `UserDefaults`.
-public protocol UserDefaultable: BaseUserDefaultable {
-    
-}
+public protocol UserDefaultable: BaseUserDefaultable {}
 
 extension UserDefaultable {
     public init?(withKey key: String, in userDefaults: UserDefaults) {
