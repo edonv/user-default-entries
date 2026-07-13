@@ -7,7 +7,9 @@
 
 import Foundation
 
-extension Optional: UserDefaultable where Wrapped: UserDefaultable {
+// MARK: - Wrapped: BaseUserDefaultable
+
+extension Optional: BaseUserDefaultable where Wrapped: BaseUserDefaultable {
     public init?(withKey key: String, in userDefaults: UserDefaults) {
         self = Wrapped(withKey: key, in: userDefaults)
     }
@@ -24,5 +26,19 @@ extension Optional: UserDefaultable where Wrapped: UserDefaultable {
         case .none:
             userDefaults.set(nil, forKey: key)
         }
+    }
+}
+
+// MARK: - Wrapped: UserDefaultable
+
+extension Optional: UserDefaultable where Wrapped: UserDefaultable {
+    public typealias BaseType = Wrapped?
+    
+    public init?(storableValue: BaseType) {
+        self = storableValue
+    }
+    
+    public var storableValue: Wrapped? {
+        self
     }
 }
