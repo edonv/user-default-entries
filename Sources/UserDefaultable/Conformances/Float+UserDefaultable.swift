@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension Float: UserDefaultable {
+extension Float: BaseUserDefaultable {
     public init?(withKey key: String, in userDefaults: UserDefaults) {
         guard let nsNumber = userDefaults.object(forKey: key) as? NSNumber else { return nil }
         self.init(exactly: nsNumber)

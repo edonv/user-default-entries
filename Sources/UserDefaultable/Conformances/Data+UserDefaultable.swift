@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension Data: UserDefaultable {
+extension Data: BaseUserDefaultable {
     public init?(withKey key: String, in userDefaults: UserDefaults) {
         guard let value = userDefaults.data(forKey: key) else { return nil }
         self = value

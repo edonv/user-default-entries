@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension URL: UserDefaultable {
+extension URL: BaseUserDefaultable {
     public init?(withKey key: String, in userDefaults: UserDefaults) {
         guard let value = userDefaults.url(forKey: key) else { return nil }
         self = value
