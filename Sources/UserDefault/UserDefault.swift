@@ -9,7 +9,7 @@ import SwiftUI
 import UserDefaultable
 
 @propertyWrapper
-public struct UserDefault<Value: UserDefaultable>: DynamicProperty, @unchecked Sendable {
+public struct UserDefault<Value: BaseUserDefaultable>: DynamicProperty, @unchecked Sendable {
     @State
     private var state: Value
     
