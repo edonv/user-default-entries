@@ -13,13 +13,7 @@ import Foundation
 ///
 /// Associated type `BaseType` **must not be itself**, but rather a type natively supported by `UserDefaults`.
 public protocol UserDefaultable: BaseUserDefaultable {
-    associatedtype BaseType: BaseUserDefaultable
     
-    /// Attempt to initialize a `UserDefaultable` value from the provided `Base` value.
-    init?(storableValue: BaseType)
-    
-    /// A `Base`-type value to store in `UserDefaults`.
-    var storableValue: BaseType { get }
 }
 
 extension UserDefaultable {

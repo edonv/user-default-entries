@@ -13,6 +13,8 @@ import Foundation
 ///
 /// Do not add conformance of this protocol to any custom types, use ``UserDefaultable`` instead.
 public protocol BaseUserDefaultable: Sendable, Hashable {
+    associatedtype BaseType: BaseUserDefaultable
+    
     /// Attempt to initialize a `BaseUserDefaultable` value from the provided `UserDefaults` store with the provided key.
     ///
     /// There should not be a need to call this directly as long as the `DefaultEntry` macro is being used.
@@ -22,4 +24,18 @@ public protocol BaseUserDefaultable: Sendable, Hashable {
     ///
     /// There should not be a need to call this directly as long as the `DefaultEntry` macro is being used.
     func store(in userDefaults: UserDefaults, withKey key: String)
+    
+    /// Attempt to initialize a `UserDefaultable` value from the provided `Base` value.
+    init?(storableValue: BaseType)
+    
+    /// A `Base`-type value to store in `UserDefaults`.
+    var storableValue: BaseType { get }
+}
+
+extension BaseUserDefaultable {
+    public init?(storableValue: Self) {
+        self = storableValue
+    }
+    
+    public var storableValue: Self { self }
 }
