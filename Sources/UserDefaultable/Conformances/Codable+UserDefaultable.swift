@@ -21,8 +21,8 @@ import Foundation
 //    
 //    
 //    
-////    internal init?(fromData data: Data) {
-////        guard let value = try? JSONDecoder().decode(Self.self, from: data) else { return nil }
+////    internal init?(storableValue: Data) {
+////        guard let value = try? JSONDecoder().decode(Self.self, from: storableValue) else { return nil }
 ////        self = value
 ////    }
 ////    
