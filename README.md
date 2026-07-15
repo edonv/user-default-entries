@@ -119,7 +119,7 @@ struct Example2: Codable, UserDefaultable {
     // typealias BaseType = Data (implied by using `RawValue` explicitly as the types below)
     
     init?(storableValue: Data) {
-        guard let value = try? JSONDecoder().decode(Self.self, from: data) else { return nil }
+        guard let value = try? JSONDecoder().decode(Self.self, from: storableValue) else { return nil }
         self = value
     }
     
